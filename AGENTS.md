@@ -17,6 +17,7 @@ scripts/check.sh           verifies the built PDFs
 | Task | Command |
 |---|---|
 | Build both PDFs into `dist/` | `make` |
+| Build the copies without the phone into `dist/public/` (published on marciosobral.com) | `make public` |
 | Build and verify | `make check` |
 
 Requires [Tectonic](https://tectonic-typesetting.github.io) and poppler (`pdfinfo`, `pdftotext`). Run `make check` before calling any change done; it must print `OK: all checks passed`.

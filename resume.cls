@@ -34,9 +34,10 @@
 \AtBeginDocument{\color{ink}\raggedright}
 
 % The phone lives in the gitignored contact.local.tex so it never reaches the public repo.
+% `make public` defines \resumepublic to leave it out of the copies published on the website.
 \def\resume@phone{}
 \newcommand*\phone[2]{\def\resume@phone{\href{tel:#1}{#2}}}
-\IfFileExists{contact.local.tex}{\input{contact.local.tex}}{}
+\ifdefined\resumepublic\else\IfFileExists{contact.local.tex}{\input{contact.local.tex}}{}\fi
 
 \newcommand\contactsep{\enspace{\color{meta}·}\enspace}
 \newcommand\contactlink[2]{\href{#1}{#2}}

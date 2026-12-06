@@ -40,6 +40,18 @@ for tex in pt en; do
   fi
 done
 
+for pdf in dist/public/Currículo-Márcio-Sobral.pdf dist/public/Resume-Marcio-Sobral.pdf; do
+  if [[ ! -f "$pdf" ]]; then
+    fail "$pdf is missing, run make public"
+    continue
+  fi
+  pages=$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')
+  [[ "$pages" == "1" ]] || fail "$pdf has $pages pages, expected 1"
+  if pdftotext "$pdf" - | grep -q "+55"; then
+    fail "$pdf contains the phone"
+  fi
+done
+
 if grep -n "—" pt.tex en.tex; then
   fail "em dash in the .tex sources"
 fi

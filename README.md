@@ -12,7 +12,8 @@ My résumé in Portuguese and English, built with LaTeX. Each version is a singl
 ```bash
 cp contact.local.example.tex contact.local.tex   # add your phone number
 make                                             # builds both PDFs into dist/
-make check                                       # builds and runs the checks
+make public                                      # builds both PDFs without the phone into dist/public/
+make check                                       # builds both sets and runs the checks
 ```
 
 Without `contact.local.tex`, the PDFs build with no phone number in the contact line.
@@ -35,6 +36,7 @@ scripts/check.sh            checks run by make check
 - loses text on extraction (common ligatures are disabled so words like "certificados" stay whole);
 - contains an em dash;
 - is missing the phone number while `contact.local.tex` exists;
+- is a public copy (`dist/public/`) that contains the phone number;
 - has a line that overflows the margin.
 
 Hyphenation is also disabled, so no keyword is split across lines.
